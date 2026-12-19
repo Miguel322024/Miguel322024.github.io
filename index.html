@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miguel Silva | RPA & Automação de Processos</title>
+<meta name="claude:search" content="Site de portfólio profissional de um desenvolvedor RPA e de automação de processos. Mostra números de resultado, cards de projetos com desafio, solução e resultado, stack técnico e formulário de contato. Visual escuro com detalhes em roxo, estilo landing page de desenvolvedor.">
+<meta name="description" content="Miguel Silva, Desenvolvedor de Automação (RPA). Robôs em produção para RH, financeiro, bancos, benefícios e portais de fornecedores, com cerca de 557 horas por mês liberadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0f; --bg2:#0e0e14; --card:#111118; --card2:#181824; --line:#22222e;
+    --text:#f4f4f8; --muted:#9a9ab3; --soft:#c9c9d8;
+    --accent:#8b5cf6; --accent2:#a78bfa; --accentbg:#1f1934;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  h1,h2,h3,.brand-name{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+  .eyebrow{color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:700;line-height:1.15;margin-bottom:40px}
+  section{padding:100px 0;border-bottom:1px solid #191925}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:8px;font-weight:600;transition:.2s}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 30px -10px rgba(139,92,246,.7)}
+  .btn-primary:hover{background:#7c4dee}
+  .btn-ghost{border:1px solid #33334a;color:var(--soft)}
+  .btn-ghost:hover{border-color:var(--accent);color:#fff}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(11,11,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid #1c1c27}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-name{font-size:1.7rem;font-weight:500;line-height:1}
+  .brand-sub{font-size:.72rem;color:var(--muted);letter-spacing:.12em;margin-top:4px}
+  .nav ul{display:flex;gap:40px;list-style:none;align-items:center}
+  .nav ul a{color:var(--soft);font-weight:500}
+  .nav ul a:hover{color:#fff}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+
+  /* hero */
+  .hero{padding:120px 0 110px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-250px;background:radial-gradient(circle,rgba(139,92,246,.22),transparent 65%);pointer-events:none}
+  .hero .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid #2d2545;background:var(--accentbg);border-radius:999px;color:var(--accent2);font-size:.85rem;font-weight:500;margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.05;font-weight:700;max-width:900px}
+  .hero h1 span{color:var(--accent2)}
+  .hero p{color:var(--muted);font-size:1.2rem;max-width:640px;margin:26px 0 38px}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:80px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .stat b{display:block;font-family:"Space Grotesk";font-size:2.4rem;font-weight:700;color:#fff;line-height:1.1}
+  .stat b em{font-style:normal;color:var(--accent2)}
+  .stat span{color:var(--muted);font-size:.95rem}
+
+  /* sobre */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+  .about .left{padding-right:20px;border-right:1px solid var(--line)}
+  .about h2{margin-bottom:28px}
+  .about p{color:var(--muted);font-size:1.1rem;margin-bottom:18px}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:30px}
+  .steps li{display:flex;gap:22px}
+  .num{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #3a2f63;background:var(--accentbg);color:var(--accent2);display:grid;place-items:center;font-weight:600}
+  .steps h3{font-size:1.25rem;font-weight:600}
+  .steps p{color:var(--muted)}
+
+  /* projetos */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;display:flex;flex-direction:column;transition:.25s}
+  .proj:hover{border-color:#3a2f63;transform:translateY(-3px)}
+  .proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}
+  .proj h3{font-size:1.2rem;font-weight:600}
+  .chip{flex:none;font-size:.78rem;color:var(--accent2);background:var(--accentbg);padding:4px 10px;border-radius:6px;font-weight:500;white-space:nowrap}
+  .lbl{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .lbl.sol{color:var(--accent)}
+  .proj .d{color:var(--muted);margin-bottom:16px;font-size:.97rem}
+  .proj .s{color:var(--soft);margin-bottom:18px;font-size:.97rem}
+  .res{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:flex;gap:12px;font-weight:600;font-size:.97rem}
+  .res::before{content:"›";color:var(--accent);font-size:1.2rem;line-height:1.3}
+
+  /* stack */
+  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .stack h4{color:var(--accent);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{background:var(--card);border:1px solid #2a2a38;padding:6px 12px;border-radius:6px;font-size:.86rem;font-weight:500;color:var(--soft)}
+
+  /* como trabalho */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px}
+  .ico{width:52px;height:52px;border-radius:10px;background:var(--accentbg);display:grid;place-items:center;margin-bottom:22px;color:var(--accent2)}
+  .card h3{font-size:1.12rem;font-weight:600;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  /* contato */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .contact h2{margin-bottom:20px}
+  .contact .intro{color:var(--muted);font-size:1.15rem;margin-bottom:34px}
+  .links{display:flex;flex-direction:column;gap:20px}
+  .links a{display:flex;align-items:center;gap:16px;color:var(--soft)}
+  .links a:hover{color:#fff}
+  .links .ico{width:48px;height:48px;margin:0;background:var(--card2)}
+  form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:44px}
+  label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.12em;color:var(--muted);margin-bottom:10px;text-transform:uppercase}
+  input,textarea{width:100%;background:#1a1a26;border:1px solid #262636;border-radius:8px;padding:16px 20px;color:#fff;font:inherit;margin-bottom:26px;outline:none}
+  input:focus,textarea:focus{border-color:var(--accent)}
+  textarea{min-height:150px;resize:vertical}
+  form .btn{width:100%;justify-content:center;border:0;font-size:1.1rem;cursor:pointer;padding:17px}
+
+  footer{position:relative;padding:60px 0}
+  footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .foot strong{font-family:"Space Grotesk";font-size:1.25rem}
+  .foot small{display:block;color:var(--accent);letter-spacing:.14em;font-size:.82rem;text-transform:uppercase}
+  .foot nav{display:flex;gap:36px;color:var(--muted)}
+  .foot nav a:hover{color:#fff}
+  .foot .copy{color:var(--muted);font-size:.92rem}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+  .reveal.on{opacity:1;transform:none}
+
+  /* destaque */
+  .feature{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px}
+  .f-main{background:var(--card);border:1px solid #2d2545;border-radius:16px;padding:36px}
+  .lead{color:var(--soft);font-size:1.08rem;margin-bottom:26px}
+  .f-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+  .ticks{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .ticks li{padding-left:18px;position:relative;color:var(--soft)}
+  .ticks li::before{content:"›";position:absolute;left:0;color:var(--accent)}
+  .ticks.muted li{color:var(--muted)}
+  .ticks.muted li::before{color:var(--muted)}
+  .f-main .s{margin:6px 0 20px;color:var(--soft)}
+  .f-side{display:flex;flex-direction:column;gap:22px}
+  .f-side .stat{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .f-side .stat:last-child{background:var(--accentbg);border-color:#3a2f63}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:-14px 0 30px}
+  .filters button{background:var(--card);border:1px solid #2a2a38;color:var(--soft);padding:10px 16px;border-radius:999px;font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;min-height:44px}
+  .filters button:hover{border-color:var(--accent)}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .filters button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  .proj.hide{display:none}
+  .certs{margin-top:44px}
+  .certs h4{color:var(--accent);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+
+  @media (max-width:1000px){
+    .grid,.cards{grid-template-columns:repeat(2,1fr)}
+    .stack,.stats{grid-template-columns:repeat(2,1fr)}
+    .about,.contact{grid-template-columns:1fr}
+    .about .left{border-right:0;padding-right:0}
+    .feature{grid-template-columns:1fr}
+    .f-side{flex-direction:row;flex-wrap:wrap}
+    .f-side .stat{flex:1 1 180px}
+  }
+  @media (max-width:760px){
+    .menu-btn{display:block}
+    .nav ul{display:none;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:22px;padding:28px;background:#0b0b0f;border-bottom:1px solid #1c1c27}
+    .nav ul.open{display:flex}
+    .grid,.cards,.stack{grid-template-columns:1fr}
+    .f-cols{grid-template-columns:1fr}
+    .f-main{padding:24px}
+    section{padding:70px 0}
+    form{padding:28px}
+    .foot nav{gap:20px}
+    .stats{gap:12px;margin-top:56px}
+    .stat{padding:18px;min-width:0}
+    .stat b{font-size:1.7rem}
+    .brand svg{width:56px;height:48px}
+    .brand-name{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Início">
+      <svg width="78" height="66" viewBox="0 0 78 66" fill="none" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="78" y2="66"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>
+        <path d="M30 4H18L4 33l14 29h12" stroke="url(#g)" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M26 16h22l6-6h10M22 33h40M26 50h22l6 6h10" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="69" cy="10" r="4.5" stroke="#a78bfa" stroke-width="3"/>
+        <circle cx="67" cy="33" r="4.5" stroke="#a78bfa" stroke-width="3"/>
+        <circle cx="69" cy="56" r="4.5" stroke="#a78bfa" stroke-width="3"/>
+        <circle cx="28" cy="33" r="3.5" fill="#c4b5fd"/>
+      </svg>
+      <div><div class="brand-name">Miguel Silva</div><div class="brand-sub">RPA &amp; Automação</div></div>
+    </a>
+    <button class="menu-btn" aria-label="Abrir menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#tecnologias">Tecnologias</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="#contato" class="btn btn-primary">Falar comigo</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="tag"><span class="dot"></span>Desenvolvedor de Automação (RPA) · mais de 5 anos em produção</div>
+    <h1>Mais de 15 automações entregues. <span>557 horas por mês</span> devolvidas às pessoas.</h1>
+    <p>Automatizo processos de RH, financeiro, bancos, benefícios e portais de fornecedores, com Python, Power Automate e APIs. Do mapeamento ao deploy, com log, relatório e monitoramento.</p>
+    <div class="actions">
+      <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
+      <a href="#contato" class="btn btn-ghost">Contato</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>14</b><span>robôs em produção só em Relações Trabalhistas</span></div>
+      <div class="stat reveal"><b>~557<em>h</em></b><span>liberadas por mês (~6.700 h/ano)</span></div>
+      <div class="stat reveal"><b>~98<em>%</em></b><span>menos tempo nos processos automatizados</span></div>
+      <div class="stat reveal"><b>39</b><span>filiais atendidas</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div class="left reveal">
+      <div class="eyebrow">Sobre</div>
+      <h2>Automação que resolve problemas reais</h2>
+      <p>Sou Desenvolvedor de Automação (RPA) Sênior, com mais de 5 anos entregando robôs corporativos em produção, com regras de negócio reais, logs confiáveis e documentação.</p>
+      <p>Já automatizei rotinas de RH e Relações Trabalhistas, conciliação bancária, reset de senhas em bancos, download de boletos e notas em portais, consultas em portais públicos e aprovação de pedidos em portal de fornecedor de um grande cliente.</p>
+    </div>
+    <ol class="steps reveal">
+      <li><div class="num">1</div><div><h3>Mapeamento</h3><p>Levanto o processo com a área (AS-IS e TO-BE), desenho em BPMN e documento em PDD</p></div></li>
+      <li><div class="num">2</div><div><h3>Desenvolvimento</h3><p>Construo o robô com a ferramenta certa: Python, Power Automate ou integração por API</p></div></li>
+      <li><div class="num">3</div><div><h3>Deploy</h3><p>Coloco em produção com agendamento, tratamento de falhas e credenciais protegidas</p></div></li>
+      <li><div class="num">4</div><div><h3>Monitoramento e sustentação</h3><p>Acompanho as execuções em painel, corrijo falhas e evoluo as regras com a área</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="destaque">
+  <div class="wrap">
+    <div class="eyebrow">Projeto em destaque</div>
+    <h2>Aprovação automática de pedidos em portal de fornecedores</h2>
+    <div class="feature reveal">
+      <div class="f-main">
+        <p class="lead">Robô que acessa o portal de fornecedores de um grande cliente, identifica os pedidos pendentes e os aprova automaticamente conforme as regras de negócio do PDD: UF do pedido, valor mínimo e presença do código do item. Pedidos fora das regras, como interestaduais específicos ou sem código de item, não são aprovados e ficam para análise manual, com segurança.</p>
+        <div class="f-cols">
+          <div>
+            <div class="lbl">Antes</div>
+            <ul class="ticks muted">
+              <li>Aprovação manual a cada 45 min, cerca de 12 ciclos por dia</li>
+              <li>Cerca de 20 min por ciclo, 4 h por dia</li>
+            </ul>
+          </div>
+          <div>
+            <div class="lbl sol">Depois</div>
+            <ul class="ticks">
+              <li>Robô roda a cada 30 min, das 7h30 às 17h30, de segunda a sexta</li>
+              <li>Ganhou novas regras para pedidos interestaduais (PDD v2.0)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lbl sol">Como foi construído</div>
+        <p class="s">Python com Playwright, empacotado em contêiner e executado na AWS ECS. Deploy automatizado pelo GitHub (desenvolvimento → main → ECS), credenciais no AWS Secrets Manager, integração por API via iPaaS (Digibee), log das execuções e tratamento de falhas do portal, como mudança de tela, sessão expirada e lentidão. Mantido por mim do código ao deploy e ao suporte.</p>
+        <div class="pills"><span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">Docker</span><span class="pill">AWS ECS</span><span class="pill">Secrets Manager</span><span class="pill">GitHub CI/CD</span><span class="pill">Digibee</span></div>
+      </div>
+      <div class="f-side">
+        <div class="stat"><b>~88<em>h</em></b><span>de trabalho manual liberadas por mês</span></div>
+        <div class="stat"><b>~1.056<em>h</em></b><span>liberadas por ano</span></div>
+        <div class="stat"><b>30<em>min</em></b><span>entre cada execução</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="eyebrow">Projetos</div>
+    <h2>Automações entregues</h2>
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      <button class="on" data-f="todos">Todos</button>
+      <button data-f="rh">RH e Trabalhista</button>
+      <button data-f="fin">Financeiro e bancos</button>
+      <button data-f="ben">Benefícios</button>
+      <button data-f="web">Web scraping</button>
+      <button data-f="proc">Processos</button>
+    </div>
+    <div class="grid">
+
+      <article class="proj reveal" data-c="rh">
+        <div class="proj-head"><h3>Rescisão automatizada</h3><span class="chip">RH</span></div>
+        <div class="lbl">Desafio</div><p class="d">Cada chamado de rescisão exigia checar impedimentos como estabilidade e PCD antes de gerar os documentos.</p>
+        <div class="lbl sol">Solução</div><p class="s">Lê os chamados, analisa os impedimentos no sistema de RH via REST e SOAP e gera os documentos rescisórios. Roda 4 vezes por dia útil.</p>
+        <div class="res">De ~180 h para ~3,7 h por mês</div>
+      </article>
+
+      <article class="proj reveal" data-c="rh">
+        <div class="proj-head"><h3>Admissão digital</h3><span class="chip">RH</span></div>
+        <div class="lbl">Desafio</div><p class="d">Conferência manual dos documentos de cada candidato antes da contratação.</p>
+        <div class="lbl sol">Solução</div><p class="s">Valida os documentos do candidato por OCR via API e envia o contrato para assinatura eletrônica.</p>
+        <div class="res">De ~140 h para ~0,5 h por mês</div>
+      </article>
+
+      <article class="proj reveal" data-c="fin">
+        <div class="proj-head"><h3>Conciliação bancária da folha</h3><span class="chip">Financeiro</span></div>
+        <div class="lbl">Desafio</div><p class="d">Conferir pagamentos do banco contra os líquidos de folha, adiantamento, férias e rescisão.</p>
+        <div class="lbl sol">Solução</div><p class="s">Playwright e Selenium cruzam o portal bancário com o sistema de RH e salvam os comprovantes.</p>
+        <div class="res">De ~69 h para ~2 h por mês</div>
+      </article>
+
+      <article class="proj reveal" data-c="rh">
+        <div class="proj-head"><h3>Espelhos de ponto</h3><span class="chip">RH</span></div>
+        <div class="lbl">Desafio</div><p class="d">Emitir os espelhos da empresa inteira e controlar quem já assinou.</p>
+        <div class="lbl sol">Solução</div><p class="s">Emite todos os espelhos de ponto, confere as assinaturas e atualiza a planilha de controle.</p>
+        <div class="res">De ~66 h para ~0,9 h por mês</div>
+      </article>
+
+      <article class="proj reveal" data-c="rh">
+        <div class="proj-head"><h3>Férias</h3><span class="chip">RH</span></div>
+        <div class="lbl">Desafio</div><p class="d">Aviso, recibo e abono de férias precisavam ser emitidos e enviados um a um.</p>
+        <div class="lbl sol">Solução</div><p class="s">Busca os documentos de férias no sistema de RH e envia para assinatura eletrônica no GED.</p>
+        <div class="res">De ~44 h para ~0,5 h por mês</div>
+      </article>
+
+      <article class="proj reveal" data-c="fin">
+        <div class="proj-head"><h3>Reset de senha em bancos</h3><span class="chip">Bancos</span></div>
+        <div class="lbl">Desafio</div><p class="d">Reset e desbloqueio de senhas de colaboradores feitos à mão em portais de dois bancos.</p>
+        <div class="lbl sol">Solução</div><p class="s">Robô em Power Automate acessa o portal, preenche os dados, executa o reset conforme as regras de cada banco e registra o status.</p>
+        <div class="res">Rotina totalmente auditável, com log e e-mail</div>
+      </article>
+
+      <article class="proj reveal" data-c="web">
+        <div class="proj-head"><h3>Débitos em portais de trânsito</h3><span class="chip">Web scraping</span></div>
+        <div class="lbl">Desafio</div><p class="d">Consultar autuações, débitos e boletos de veículos em portais de vários estados e prefeituras.</p>
+        <div class="lbl sol">Solução</div><p class="s">Crawlers em Python com resolução de CAPTCHA, tratamento de cookies e tokens, extração em JSON e boletos convertidos em PDF e base64.</p>
+        <div class="res">Dados de vários portais em um formato só</div>
+      </article>
+
+      <article class="proj reveal" data-c="ben">
+        <div class="proj-head"><h3>Boletos e notas de plano de saúde</h3><span class="chip">Benefícios</span></div>
+        <div class="lbl">Desafio</div><p class="d">Baixar todo mês boletos, demonstrativos e notas fiscais do plano de saúde.</p>
+        <div class="lbl sol">Solução</div><p class="s">Um robô baixa boletos e demonstrativos no portal e outro processa as notas fiscais via API, salvando tudo no SharePoint.</p>
+        <div class="res">Documentos do mês organizados sem trabalho manual</div>
+      </article>
+
+      <article class="proj reveal" data-c="ben">
+        <div class="proj-head"><h3>Convênio farmácia</h3><span class="chip">Benefícios</span></div>
+        <div class="lbl">Desafio</div><p class="d">Boleto, nota e demonstrativo de cada filial baixados um a um no portal.</p>
+        <div class="lbl sol">Solução</div><p class="s">Robô percorre as filiais no portal, baixa os três documentos e salva no SharePoint.</p>
+        <div class="res">Todas as filiais em uma execução</div>
+      </article>
+
+      <article class="proj reveal" data-c="fin">
+        <div class="proj-head"><h3>Comissões e campanhas</h3><span class="chip">Comercial</span></div>
+        <div class="lbl">Desafio</div><p class="d">Divergências entre ERP e sistema de RH no pagamento de comissões.</p>
+        <div class="lbl sol">Solução</div><p class="s">Confronta o arquivo de comissões do ERP com o sistema de RH e aponta as divergências.</p>
+        <div class="res">Divergências encontradas antes do pagamento</div>
+      </article>
+
+      <article class="proj reveal" data-c="rh">
+        <div class="proj-head"><h3>Gestão disciplinar</h3><span class="chip">Trabalhista</span></div>
+        <div class="lbl">Desafio</div><p class="d">Analisar marcações de ponto e intervalos de almoço para definir medidas disciplinares.</p>
+        <div class="lbl sol">Solução</div><p class="s">Calcula o intervalo, verifica reincidência e classifica em orientação verbal ou advertência.</p>
+        <div class="res">Critério padronizado para todas as filiais</div>
+      </article>
+
+      <article class="proj reveal" data-c="rh">
+        <div class="proj-head"><h3>Período de experiência</h3><span class="chip">Trabalhista</span></div>
+        <div class="lbl">Desafio</div><p class="d">Gestores precisavam saber a tempo quais contratos de experiência estavam vencendo.</p>
+        <div class="lbl sol">Solução</div><p class="s">Gera os relatórios de contratos a vencer e envia por e-mail para cada filial.</p>
+        <div class="res">39 filiais avisadas automaticamente</div>
+      </article>
+
+      <article class="proj reveal" data-c="rh">
+        <div class="proj-head"><h3>Faltas e marcações inválidas</h3><span class="chip">Trabalhista</span></div>
+        <div class="lbl">Desafio</div><p class="d">Gestores precisavam acompanhar faltas e marcações inválidas toda semana.</p>
+        <div class="lbl sol">Solução</div><p class="s">Relatório semanal gerado a partir do sistema de RH e enviado automaticamente.</p>
+        <div class="res">Acompanhamento semanal sem esforço da área</div>
+      </article>
+
+      <article class="proj reveal" data-c="rh">
+        <div class="proj-head"><h3>Cálculo de férias e pagamentos</h3><span class="chip">RH</span></div>
+        <div class="lbl">Desafio</div><p class="d">Férias, pagamentos quinzenais e rescisões calculados em planilhas, sujeitos a erro.</p>
+        <div class="lbl sol">Solução</div><p class="s">Robô aplica as regras (pagamento 2 dias antes da saída, data de retorno), processa em lote e gera os comprovantes.</p>
+        <div class="res">Menos tempo manual e menos erros operacionais</div>
+      </article>
+
+      <article class="proj reveal" data-c="proc">
+        <div class="proj-head"><h3>Criação de pastas</h3><span class="chip">Power Automate</span></div>
+        <div class="lbl">Desafio</div><p class="d">Estruturas de pastas criadas à mão todo mês.</p>
+        <div class="lbl sol">Solução</div><p class="s">Fluxo em Power Automate Cloud que cria a estrutura padrão no SharePoint.</p>
+        <div class="res">Padrão de organização garantido</div>
+      </article>
+
+      <article class="proj reveal" data-c="proc">
+        <div class="proj-head"><h3>Mapeamento de processos</h3><span class="chip">Processos</span></div>
+        <div class="lbl">Desafio</div><p class="d">Saber o que vale automatizar antes de escrever código.</p>
+        <div class="lbl sol">Solução</div><p class="s">Levantamento com as áreas, AS-IS e TO-BE em BPMN (Bizagi), PDD completo e proposta de automação. Já mapeei processos de RH, bancários e de portais públicos.</p>
+        <div class="res">Robôs com regras aprovadas pela área antes do código</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="tecnologias">
+  <div class="wrap">
+    <div class="eyebrow">Tecnologias</div>
+    <h2>Stack técnico</h2>
+    <div class="stack reveal">
+      <div><h4>RPA &amp; Automação</h4><div class="pills"><span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">Selenium</span><span class="pill">Requests</span><span class="pill">BeautifulSoup</span><span class="pill">Power Automate Desktop</span><span class="pill">Power Automate Cloud</span><span class="pill">Automation Anywhere A360</span><span class="pill">UiPath</span><span class="pill">Power Apps</span></div></div>
+      <div><h4>Integrações</h4><div class="pills"><span class="pill">APIs REST</span><span class="pill">SOAP</span><span class="pill">Senior HCM</span><span class="pill">Microsoft Graph</span><span class="pill">SharePoint</span><span class="pill">Teams</span><span class="pill">Digibee</span><span class="pill">Node.js + Express</span></div></div>
+      <div><h4>Dados, Cloud &amp; BI</h4><div class="pills"><span class="pill">Oracle</span><span class="pill">SQL Server</span><span class="pill">SQL</span><span class="pill">Qlik</span><span class="pill">AWS ECS</span><span class="pill">Secrets Manager</span><span class="pill">Docker</span><span class="pill">Azure</span><span class="pill">Git e GitHub</span></div></div>
+      <div><h4>Processos</h4><div class="pills"><span class="pill">BPMN</span><span class="pill">Bizagi</span><span class="pill">PDD</span><span class="pill">AS-IS / TO-BE</span><span class="pill">Lean Six Sigma</span></div></div>
+    </div>
+    <div class="certs reveal">
+      <h4>Formação e certificados</h4>
+      <div class="pills"><span class="pill">Lean Six Sigma</span><span class="pill">UiPath Academy: Automation Developer Associate</span><span class="pill">Power Automate Desktop RPA (Udemy)</span><span class="pill">SQL com UiPath (Udemy)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="eyebrow">Operação</div>
+    <h2>Como trabalho</h2>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+        <h3>Logs centralizados</h3><p>Cada execução e cada item processado gravam log em Oracle, para rastrear tudo.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <h3>Relatório de execução</h3><p>Ao fim de cada rodada, a área recebe por e-mail o resumo, com erros técnicos e de negócio separados.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 20V12M12 20V5M18 20v-9"/></svg></div>
+        <h3>Monitoramento em painel</h3><p>Painel em Qlik mostra execuções do dia, atrasos, erros e a efetividade de cada robô.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>Sustentação contínua</h3><p>Corrijo falhas, acompanho mudanças nos sistemas e evoluo as regras dos robôs em produção.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="eyebrow">Contato</div>
+      <h2>Vamos conversar</h2>
+      <p class="intro">Tem um processo manual que poderia ser automatizado? Entre em contato.</p>
+      <div class="links">
+        <a href="mailto:miguelmarcelino1111@gmail.com"><span class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>miguelmarcelino1111@gmail.com</a>
+        <a href="https://www.linkedin.com/in/miguel-silva-ba8b10195" target="_blank" rel="noopener"><span class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></span>LinkedIn</a>
+        <a href="https://github.com/Miguel322024" target="_blank" rel="noopener"><span class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.5 3.3 6.7 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg></span>GitHub</a>
+      </div>
+    </div>
+    <form class="reveal" id="form">
+      <label for="n">Nome</label><input id="n" required placeholder="Seu nome">
+      <label for="e">E-mail</label><input id="e" type="email" required placeholder="seu@email.com">
+      <label for="m">Mensagem</label><textarea id="m" required placeholder="Descreva o processo que você quer automatizar..."></textarea>
+      <button class="btn btn-primary" type="submit"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Enviar mensagem</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>Miguel Silva</strong><small>RPA &amp; Automação de Processos</small></div>
+    <nav><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#tecnologias">Tecnologias</a><a href="#contato">Contato</a></nav>
+    <div class="copy">© 2026 Miguel Silva</div>
+  </div>
+</footer>
+
+<script>
+  // Formulário: abre o e-mail do visitante já preenchido (funciona sem servidor)
+  document.getElementById('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var n = document.getElementById('n').value, e = document.getElementById('e').value, m = document.getElementById('m').value;
+    var body = m + '\n\n' + n + ' (' + e + ')';
+    location.href = 'mailto:miguelmarcelino1111@gmail.com?subject=' + encodeURIComponent('Contato pelo portfólio - ' + n) + '&body=' + encodeURIComponent(body);
+  });
+  // Animação ao rolar
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }); }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  document.querySelectorAll('.nav ul a').forEach(function (a) { a.addEventListener('click', function () { document.querySelector('.nav ul').classList.remove('open'); }); });
+  // Filtro de projetos
+  document.querySelectorAll('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.filters button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      var f = b.dataset.f;
+      document.querySelectorAll('.proj').forEach(function (p) { p.classList.toggle('hide', f !== 'todos' && p.dataset.c !== f); if (f !== 'todos') p.classList.add('on'); });
+    });
+  });
+</script>
+</body>
+</html>
