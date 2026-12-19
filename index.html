@@ -109,6 +109,11 @@
   input,textarea{width:100%;background:#1a1a26;border:1px solid #262636;border-radius:8px;padding:16px 20px;color:#fff;font:inherit;margin-bottom:26px;outline:none}
   input:focus,textarea:focus{border-color:var(--accent)}
   textarea{min-height:150px;resize:vertical}
+  form{position:relative}
+  .fmsg{margin-top:16px;font-size:.95rem;min-height:1.4em}
+  .fmsg.ok{color:#34d399}
+  .fmsg.err{color:#fbbf24}
+  form .btn:disabled{opacity:.6;cursor:wait}
   form .btn{width:100%;justify-content:center;border:0;font-size:1.1rem;cursor:pointer;padding:17px}
 
   footer{position:relative;padding:60px 0}
@@ -534,6 +539,8 @@
       <label for="e">E-mail</label><input id="e" type="email" required placeholder="seu@email.com">
       <label for="m">Mensagem</label><textarea id="m" required placeholder="Descreva o processo que você quer automatizar..."></textarea>
       <button class="btn btn-primary" type="submit"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Enviar mensagem</button>
+      <input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <p id="fmsg" class="fmsg" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -548,13 +555,29 @@
 </footer>
 
 <script>
-  // Formulário: abre o e-mail do visitante já preenchido (funciona sem servidor)
-  document.getElementById('form').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var n = document.getElementById('n').value, e = document.getElementById('e').value, m = document.getElementById('m').value;
-    var body = m + '\n\n' + n + ' (' + e + ')';
-    location.href = 'mailto:miguelmarcelino1111@gmail.com?subject=' + encodeURIComponent('Contato pelo portfólio - ' + n) + '&body=' + encodeURIComponent(body);
-  });
+  // Formulário: envia direto para o e-mail pelo FormSubmit; se falhar, abre o e-mail do visitante
+  (function () {
+    var form = document.getElementById('form'), btn = form.querySelector('button'), msg = document.getElementById('fmsg');
+    var TO = 'miguelmarcelino1111@gmail.com';
+    function show(t, ok) { msg.textContent = t; msg.className = 'fmsg ' + (ok ? 'ok' : 'err'); }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (document.getElementById('hp').value) return;
+      var n = document.getElementById('n').value, e = document.getElementById('e').value, m = document.getElementById('m').value;
+      btn.disabled = true; show('Enviando...', true);
+      fetch('https://formsubmit.co/ajax/' + TO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ nome: n, email: e, mensagem: m, _subject: 'Contato pelo portfólio - ' + n, _replyto: e, _template: 'table', _captcha: 'false' })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.success === true || d.success === 'true') { show('Mensagem enviada! Vou responder no seu e-mail em breve.', true); form.reset(); }
+        else throw new Error('falha');
+      }).catch(function () {
+        show('Não consegui enviar por aqui. Escreva direto para ' + TO + '.', false);
+        location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Contato pelo portfólio - ' + n) + '&body=' + encodeURIComponent(m + '\n\n' + n + ' (' + e + ')');
+      }).finally(function () { btn.disabled = false; });
+    });
+  })();
   // Animação ao rolar
   var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); } }); }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
