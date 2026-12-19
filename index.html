@@ -555,7 +555,7 @@
 </footer>
 
 <script>
-  // Formulário: envia direto para o e-mail pelo FormSubmit; se falhar, abre o e-mail do visitante
+  // Formulário: envia direto para o e-mail pelo FormSubmit, sem abrir o app de e-mail do visitante
   (function () {
     var form = document.getElementById('form'), btn = form.querySelector('button'), msg = document.getElementById('fmsg');
     var TO = 'miguelmarcelino1111@gmail.com';
@@ -571,10 +571,10 @@
         body: JSON.stringify({ nome: n, email: e, mensagem: m, _subject: 'Contato pelo portfólio - ' + n, _replyto: e, _template: 'table', _captcha: 'false' })
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (d.success === true || d.success === 'true') { show('Mensagem enviada! Vou responder no seu e-mail em breve.', true); form.reset(); }
+        else if (/activat/i.test(d.message || '')) show('Formulário aguardando ativação. Tente de novo em alguns minutos ou escreva para ' + TO + '.', false);
         else throw new Error('falha');
       }).catch(function () {
-        show('Não consegui enviar por aqui. Escreva direto para ' + TO + '.', false);
-        location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Contato pelo portfólio - ' + n) + '&body=' + encodeURIComponent(m + '\n\n' + n + ' (' + e + ')');
+        show('Não consegui enviar agora. Tente de novo ou escreva para ' + TO + '.', false);
       }).finally(function () { btn.disabled = false; });
     });
   })();
